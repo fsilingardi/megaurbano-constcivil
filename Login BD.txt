@@ -1,0 +1,5 @@
+Nome da base de dados 
+
+MySQL: u782049680_constcivil
+username: u782049680_usercivil
+Senha: @senha99Dificil!
