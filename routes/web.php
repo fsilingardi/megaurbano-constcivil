@@ -9,10 +9,14 @@ use App\Http\Controllers\ComposicaoController;
 use App\Http\Controllers\OrcamentoController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PaymentController;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+// --- ROTA PÚBLICA PARA A PÁGINA DE PLANOS ---
+Route::get('/plans', [PlanController::class, 'index'])->name('plans.index');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])->name('dashboard');
@@ -24,13 +28,14 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
-    // Rota da página de planos
-    Route::get('/plans', [PlanController::class, 'index'])->name('plans.index');
+    // --- ROTAS DE PAGAMENTO ---
+    Route::get('/subscribe/{plan}', [PaymentController::class, 'createPreference'])->name('payment.subscribe');
+    Route::get('/payment/success', [PaymentController::class, 'success'])->name('payment.success');
+    Route::get('/payment/failure', [PaymentController::class, 'failure'])->name('payment.failure');
+    Route::get('/payment/pending', [PaymentController::class, 'pending'])->name('payment.pending');
 
-    // --- NOVA ROTA PARA O PDF ---
+    // Rotas específicas de Orçamento
     Route::get('/orcamentos/{orcamento}/pdf', [OrcamentoController::class, 'gerarPdf'])->name('orcamentos.pdf');
-
-    // --- NOVA ROTA PARA ATUALIZAR STATUS DO ORÇAMENTO ---
     Route::post('/orcamentos/{orcamento}/status', [OrcamentoController::class, 'updateStatus'])->name('orcamentos.updateStatus');
 
     // Rotas dos nossos Módulos
@@ -40,6 +45,5 @@ Route::middleware('auth')->group(function () {
     Route::resource('composicoes', ComposicaoController::class)->parameter('composicoes', 'composicao');
     Route::resource('/orcamentos', OrcamentoController::class);
 });
-
 
 require __DIR__ . '/auth.php';

@@ -8,14 +8,14 @@ use Illuminate\Http\Request;
 class PlanController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Exibe a página com a lista de planos de assinatura disponíveis.
      */
     public function index()
     {
-        // Busca todos os planos ativos para mostrar na vitrine
-        $plans = Plan::where('is_active', true)->orderBy('duration_in_months')->get();
+        // Busca todos os planos cadastrados no banco de dados
+        $plans = Plan::all();
 
-        return view('plans.index', ['plans' => $plans]);
+        // Retorna a view, passando os planos para ela
+        return view('plans.index', compact('plans'));
     }
 }
-

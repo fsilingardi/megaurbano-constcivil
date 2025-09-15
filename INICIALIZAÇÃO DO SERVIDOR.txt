@@ -1,5 +1,0 @@
-Terminal 1
-php artisan serve
-
-Terminal 2
-npm run dev

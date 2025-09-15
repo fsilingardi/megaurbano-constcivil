@@ -6,6 +6,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Carbon\Carbon; // Importar a classe Carbon
 
 class User extends Authenticatable
 {
@@ -23,7 +24,7 @@ class User extends Authenticatable
     ];
 
     /**
-     * The attributes that should be hidden for serialization.
+     * The attributes that are hidden for serialization.
      *
      * @var array<int, string>
      */
@@ -46,10 +47,32 @@ class User extends Authenticatable
     }
 
     /**
-     * Define o relacionamento de um para muitos: um Usuário tem muitas Inscrições.
+     * Define a relação: um Utilizador pode ter muitas Subscrições.
      */
     public function subscriptions()
     {
-        return $this->hasMany(Subscription::class, 'id_user', 'id');
+        // Certifique-se de que o namespace para o modelo Subscription está correto
+        return $this->hasMany(\App\Models\Subscription::class, 'id_user');
+    }
+
+    /**
+     * Obtém a subscrição de teste ativa do utilizador.
+     */
+    public function getTrialSubscription()
+    {
+        return $this->subscriptions()
+                    ->where('status', 'trialing')
+                    ->where('expires_at', '>', Carbon::now())
+                    ->first();
+    }
+
+    /**
+     * Verifica se o utilizador está atualmente num período de teste válido.
+     * Lógica simplificada e corrigida.
+     */
+    public function onTrial(): bool
+    {
+        return $this->getTrialSubscription() !== null;
     }
 }
+

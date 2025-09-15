@@ -9,19 +9,24 @@ class Plan extends Model
 {
     use HasFactory;
 
-    protected $primaryKey = 'id_plan';
+    /**
+     * O nome da tabela associada ao modelo.
+     *
+     * @var string
+     */
+    protected $table = 'plans';
 
-    protected $fillable = [
-        'name',
-        'description',
-        'price_monthly',
-        'duration_in_months',
-        'discount_percentage',
-        'is_active',
-    ];
+    /**
+     * A chave primária da tabela.
+     *
+     * @var string
+     */
+    protected $primaryKey = 'id_plan'; // Ajuste se o nome da sua chave primária for diferente
 
-    public function subscriptions()
-    {
-        return $this->hasMany(Subscription::class, 'id_plan', 'id_plan');
-    }
+    /**
+     * Os atributos que não são atribuíveis em massa.
+     *
+     * @var array
+     */
+    protected $guarded = [];
 }
