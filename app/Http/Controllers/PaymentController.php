@@ -99,9 +99,13 @@ class PaymentController extends Controller
                     $subscription = $user->subscriptions()->firstOrNew(['id_user' => $user->id]);
 
                     // Atualiza a subscrição com os dados do plano pago
-                    $subscription->name = $plan->name;
+                    // A linha "$subscription->name = $plan->name;" foi removida para corrigir o erro.
                     $subscription->id_plan = $plan->id_plan;
                     $subscription->status = 'active';
+                    // Garante que a data de início seja definida se a subscrição for nova
+                    if ($subscription->isDirty() || !$subscription->starts_at) {
+                        $subscription->starts_at = Carbon::now();
+                    }
                     $subscription->expires_at = Carbon::now()->addMonths($plan->duration_in_months);
                     $subscription->save();
 
