@@ -43,11 +43,11 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        // AQUI ESTÁ A NOSSA NOVA LÓGICA, ADAPTADA AO SEU SISTEMA!
         // Cria uma subscrição de teste para o novo utilizador.
         $user->subscriptions()->create([
             'name' => 'trial', // Nome interno para a subscrição de teste
             'status' => 'trialing',
+            'starts_at' => Carbon::now(), // <-- AQUI ESTÁ A CORREÇÃO!
             'expires_at' => Carbon::now()->addDays(7),
         ]);
 
